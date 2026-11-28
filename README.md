@@ -20,7 +20,7 @@ belong to their projects. This repo isn't affiliated with any of them.
 
 - every source archive, as a release asset (the Rust crates bundled as `naga-crates.tar`);
 - `README.txt`: what each archive is, its licence and which of our served files it's the source of, how it's built,
-  and our written offer;
+  and how to get a copy;
 - `SHA256SUMS`: the SHA-256 of every asset, and of each crate inside `naga-crates.tar`.
 
 Check a download with `shasum -a 256 -c SHA256SUMS --ignore-missing`.
@@ -40,5 +40,5 @@ each package under a copyleft licence, with `README.txt` and `SHA256SUMS`.
 
 ## Asking for a copy
 
-If a release is ever missing, write to copyright@notsocompany.com and name the version. We'll send a complete copy of
-its source at no charge.
+If a release is ever missing, write to copyright@notsocompany.com and name the version. We'll send you a link to
+download a complete copy of its source at no charge.
