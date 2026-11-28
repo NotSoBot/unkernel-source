@@ -1,39 +1,44 @@
-<!-- Release title: unkernel 0.2.0-261127-3b71fa5 source -->
-<!-- Tag: v0.2.0-261127-3b71fa5 -->
+# unkernel-source
 
-The complete corresponding source of **unkernel 0.2.0-261127-3b71fa5** as Linux on notsogames.com and in NotSoBot's
-Discord Activity serves it: the Linux 7.3.4 kernel with unkernel's patches, BusyBox 1.37.0, the GPL packages in Alpine
-Linux 3.24.4's base image, and the source of unkernel's GL and Vulkan helpers.
+The source code of the open-source software in **Linux on notsogames.com** (and in NotSoBot's Discord Activity),
+which runs [unkernel](https://github.com/pithings/unkernel), the Linux kernel compiled to WebAssembly, in your browser.
 
-### What we serve, and its source
+Not So LLC serves unkernel's files and Alpine's packages unmodified. Some of them are under the GNU General Public
+License or a similar copyleft licence, which asks whoever distributes them to make their complete corresponding source
+available. This repo is that copy:
+one release per unkernel version we've served, and one per apps image (Alpine packages we add to Linux, such as
+Python, GCC and ffmpeg), each kept for at least three years after we stop serving it.
 
-All unmodified, from unkernel's npm package and GitHub release:
+**Nothing here is ours.** Each archive is the upstream project's own, unmodified, under its own licence: the Linux
+kernel and BusyBox (GPL-2.0-only), unkernel (GPL-2.0-or-later and MIT), Alpine Linux's packages (each its own),
+virglrenderer and musl (MIT), Emscripten (MIT and University of Illinois/NCSA, with LLVM's Apache-2.0 WITH
+LLVM-exception), and naga and its Rust crates (MIT OR Apache-2.0, a few others). The licence texts and notices are
+inside each archive. Linux is a registered trademark of Linus Torvalds; Alpine Linux, BusyBox and the other names
+belong to their projects. This repo isn't affiliated with any of them.
 
-| Served file | What it is | Source here |
-| --- | --- | --- |
-| `unkernel.wasm` | Linux 7.3.4 (GPL-2.0-only) with unkernel's patches, its emulator kwemu and guest tools (GPL-2.0-or-later), and a base system with BusyBox 1.37.0 | `unkernel-0.2.0-261127-3b71fa5.tar.gz`, `linux-7.3.4.tar.xz` (and kernel.org's `.tar.sign`), `busybox-1.37.0.tar.bz2`, `aports-v3.24.4-main-busybox.tar.gz` |
-| `alpine.erofs` | Alpine Linux 3.24.4's aarch64 base system | its GPL packages, each with Alpine's recipe (`aports-v3.24.4-main-*.tar.gz`): BusyBox, `apk-tools-v3.0.9.tar.gz`, `pax-utils-1.3.9.tar.xz` (scanelf), alpine-baselayout, and `musl-1.2.6.tar.gz` for musl-utils' ldconfig |
-| `virgl.mjs` | the guest GL renderer's loader: Emscripten's runtime with unkernel's glue (MIT) | `emscripten-6.0.13.tar.gz`, `unkernel-0.2.0-261127-3b71fa5.tar.gz` |
-| `kwvk-naga.wasm` | the guest Vulkan translator (GPL-2.0-or-later) with naga (MIT OR Apache-2.0) | `unkernel-0.2.0-261127-3b71fa5.tar.gz`, `naga-crates.tar` (every crate `vk/naga/Cargo.lock` pins) |
+## What's in a release
 
-`virglrenderer-1.3.0.tar.gz` is here for `virgl.wasm`, which our build doesn't serve today; we keep it for when it does.
+- every source archive, as a release asset (the Rust crates bundled as `naga-crates.tar`);
+- `README.txt`: what each archive is, its licence and which of our served files it's the source of, how it's built,
+  and our written offer;
+- `SHA256SUMS`: the SHA-256 of every asset, and of each crate inside `naga-crates.tar`.
 
-`README.txt` says what each of the 15 archives is, its licence, which served file it's the source of, and how it's
-built (`README.md`, "Building from source", in the unkernel archive). `SHA256SUMS` lists every file and each crate
-inside `naga-crates.tar`. Check a download with:
+Check a download with `shasum -a 256 -c SHA256SUMS --ignore-missing`.
 
-```sh
-shasum -a 256 -c SHA256SUMS --ignore-missing
-```
+## Releases
 
-Upstream: https://github.com/pithings/unkernel/releases/tag/v0.2.0-261127-3b71fa5
+| Release | unkernel | Linux | Served from |
+| --- | --- | --- | --- |
+| `v0.2.0-261127-3b71fa5` | [0.2.0-261127-3b71fa5](https://github.com/pithings/unkernel/releases/tag/v0.2.0-261127-3b71fa5) | 7.3.4 | 2026-11-28 |
 
-The packages added to Alpine for Linux's apps image have their own release, one per image (the `apps-…` tags in this
-repo).
+Apps images: the image itself (in parts, with `alpine-apps.json`), `APPS.txt` listing every package, and the source of
+each package under a copyleft licence, with `README.txt` and `SHA256SUMS`.
 
-### Written offer
+| Release | Based on | Packages | Served from |
+| --- | --- | --- | --- |
+| `apps-alpine-3.24.4-93ad57964db113e1-nsg-cdd4b88287f8adb8` | unkernel 0.2.0-261127-3b71fa5's Alpine 3.24.4 | 180 (73 with source here) | 2026-11-28 |
 
-For at least 3 years after the last day we serve this version, Not So LLC will give anyone who asks a complete
-machine-readable copy of the corresponding source code of the GPL-licensed software above, under the terms of its
-licence, as a download at no charge, or on a physical medium for no more than what it costs us to make and send it.
-Write to copyright@notsocompany.com and name this version (unkernel 0.2.0-261127-3b71fa5).
+## Asking for a copy
+
+If a release is ever missing, write to copyright@notsocompany.com and name the version. We'll send a complete copy of
+its source at no charge.
